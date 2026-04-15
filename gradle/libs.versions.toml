@@ -1,0 +1,92 @@
+[versions]
+# android sdk
+targetSdk             = "35"
+compileSdkVersion     = "35"
+buildToolsVersion     = "35.0.0"
+minSdk                = "24"
+java                  = "17"
+
+# core
+agp                   = "8.7.3"
+kotlin                = "2.1.0"
+composeMultiplatform  = "1.7.3"
+detekt                = "1.23.8"
+
+# android
+coreKtx               = "1.16.0"
+lifecycleRuntimeKtx   = "2.9.0"
+activityCompose       = "1.10.1"
+
+# server
+ktor                  = "3.2.3"
+logback               = "1.5.18"
+exposed               = "0.61.0"
+
+# common
+koin                  = "4.1.0"
+kotlinxSerialization  = "1.8.1"
+kotlinxCoroutines     = "1.10.2"
+kotlinxDatetime       = "0.6.2"
+
+# test
+junit                 = "4.13.2"
+junitAndroid          = "1.2.1"
+espresso              = "3.6.1"
+
+[libraries]
+# ── kotlin / common ──────────────────────────────────────────────────────────
+kotlinx-serialization-json    = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json",  version.ref = "kotlinxSerialization" }
+kotlinx-coroutines-core       = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core",      version.ref = "kotlinxCoroutines" }
+kotlinx-datetime              = { module = "org.jetbrains.kotlinx:kotlinx-datetime",              version.ref = "kotlinxDatetime" }
+
+# ── android ──────────────────────────────────────────────────────────────────
+androidx-core-ktx             = { group  = "androidx.core",      name = "core-ktx",              version.ref = "coreKtx" }
+androidx-lifecycle-runtime    = { group  = "androidx.lifecycle", name = "lifecycle-runtime-ktx",  version.ref = "lifecycleRuntimeKtx" }
+androidx-activity-compose     = { group  = "androidx.activity",  name = "activity-compose",       version.ref = "activityCompose" }
+
+# ── koin ─────────────────────────────────────────────────────────────────────
+koin-core                         = { module = "io.insert-koin:koin-core",                              version.ref = "koin" }
+koin-android                      = { module = "io.insert-koin:koin-android",                           version.ref = "koin" }
+koin-compose                      = { module = "io.insert-koin:koin-compose",                           version.ref = "koin" }
+koin-compose-viewmodel            = { module = "io.insert-koin:koin-compose-viewmodel",                 version.ref = "koin" }
+koin-compose-viewmodel-navigation = { module = "io.insert-koin:koin-compose-viewmodel-navigation",      version.ref = "koin" }
+koin-ktor                         = { module = "io.insert-koin:koin-ktor",                              version.ref = "koin" }
+koin-logger-slf4j                 = { module = "io.insert-koin:koin-logger-slf4j",                      version.ref = "koin" }
+
+# ── server / ktor ─────────────────────────────────────────────────────────────
+ktor-server-core                  = { module = "io.ktor:ktor-server-core",                             version.ref = "ktor" }
+ktor-server-netty                 = { module = "io.ktor:ktor-server-netty",                            version.ref = "ktor" }
+ktor-server-content-negotiation   = { module = "io.ktor:ktor-server-content-negotiation",              version.ref = "ktor" }
+ktor-server-auth                  = { module = "io.ktor:ktor-server-auth",                             version.ref = "ktor" }
+ktor-server-auth-jwt              = { module = "io.ktor:ktor-server-auth-jwt",                         version.ref = "ktor" }
+ktor-server-call-logging          = { module = "io.ktor:ktor-server-call-logging",                     version.ref = "ktor" }
+ktor-serialization-kotlinx-json   = { module = "io.ktor:ktor-serialization-kotlinx-json",              version.ref = "ktor" }
+ktor-server-test-host             = { module = "io.ktor:ktor-server-test-host",                        version.ref = "ktor" }
+logback-classic                   = { module = "ch.qos.logback:logback-classic",                       version.ref = "logback" }
+exposed-core                      = { module = "org.jetbrains.exposed:exposed-core",                   version.ref = "exposed" }
+exposed-jdbc                      = { module = "org.jetbrains.exposed:exposed-jdbc",                   version.ref = "exposed" }
+exposed-datetime                  = { module = "org.jetbrains.exposed:exposed-kotlin-datetime",        version.ref = "exposed" }
+
+# ── test ──────────────────────────────────────────────────────────────────────
+junit                         = { group  = "junit",             name = "junit",                  version.ref = "junit" }
+androidx-junit                = { group  = "androidx.test.ext", name = "junit",                  version.ref = "junitAndroid" }
+androidx-espresso             = { group  = "androidx.test.espresso", name = "espresso-core",     version.ref = "espresso" }
+kotlin-test-junit             = { module = "org.jetbrains.kotlin:kotlin-test-junit",               version.ref = "kotlin" }
+
+# ── buildSrc helpers ─────────────────────────────────────────────────────────
+kotlin-plugin                        = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin",               version.ref = "kotlin" }
+build-gradle                         = { module = "com.android.tools.build:gradle",                          version.ref = "agp" }
+compose-gradle-plugin                = { module = "org.jetbrains.compose:compose-gradle-plugin",             version.ref = "composeMultiplatform" }
+kotlin-compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin",   version.ref = "kotlin" }
+
+[plugins]
+android-application       = { id = "com.android.application",                      version.ref = "agp" }
+android-library           = { id = "com.android.library",                          version.ref = "agp" }
+kotlin-android            = { id = "org.jetbrains.kotlin.android",                 version.ref = "kotlin" }
+kotlin-multiplatform      = { id = "org.jetbrains.kotlin.multiplatform",            version.ref = "kotlin" }
+kotlin-serialization      = { id = "org.jetbrains.kotlin.plugin.serialization",    version.ref = "kotlin" }
+compose-multiplatform     = { id = "org.jetbrains.compose",                        version.ref = "composeMultiplatform" }
+compose-compiler          = { id = "org.jetbrains.kotlin.plugin.compose",          version.ref = "kotlin" }
+kotlinJvm                 = { id = "org.jetbrains.kotlin.jvm",                     version.ref = "kotlin" }
+ktor                      = { id = "io.ktor.plugin",                               version.ref = "ktor" }
+detekt                    = { id = "io.gitlab.arturbosch.detekt",                  version.ref = "detekt" }
