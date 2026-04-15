@@ -1,0 +1,75 @@
+kind: pipeline
+type: docker
+name: pr-validation
+
+trigger:
+  event:
+    - pull_request
+
+steps:
+  - name: restore-cache
+    image: drillster/drone-volume-cache
+    volumes:
+      - name: cache
+        path: /cache
+    settings:
+      restore: true
+      mount:
+        - .gradle
+
+  - name: detekt
+    image: gradle:8.4-jdk21
+    commands:
+      - ./gradlew detekt
+
+  - name: server-test
+    image: gradle:8.4-jdk21
+    commands:
+      - ./gradlew :server:test
+
+  - name: android-build
+    image: alvrme/alpine-android:android-34-jdk21
+    commands:
+      - ./gradlew :composeApp:assembleDebug
+
+  - name: rebuild-cache
+    image: drillster/drone-volume-cache
+    volumes:
+      - name: cache
+        path: /cache
+    settings:
+      rebuild: true
+      mount:
+        - .gradle
+
+volumes:
+  - name: cache
+    host:
+      path: /tmp/drone-cache
+
+---
+kind: pipeline
+type: docker
+name: clear-cache
+
+trigger:
+  event:
+    - custom
+  custom:
+    - clear-cache
+
+steps:
+  - name: clear-cache
+    image: alpine:latest
+    volumes:
+      - name: cache
+        path: /cache
+    commands:
+      - echo "Clearing cache..."
+      - rm -rf /cache/*
+      - echo "Cache cleared!"
+
+volumes:
+  - name: cache
+    host:
+      path: /tmp/drone-cache
